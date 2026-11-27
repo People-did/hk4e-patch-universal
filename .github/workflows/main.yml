@@ -1,0 +1,14 @@
+name: Build ext.dll
+on:
+  workflow_dispatch:
+  push:
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: cargo build --release
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Astrolabe-patch
+          path: target/release/ext.dll
